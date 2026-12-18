@@ -1,4 +1,4 @@
-# Using Xcode as a LaTeX Front-End with `latexmk` and Isolated Build Artifacts
+# Using Xcode as a LaTeX Front-End <br> with `latexmk` and Isolated Build Artifacts
 
 This guide explains how to turn Xcode into a fully functional LaTeX IDE by setting up an automated compilation workflow using `latexmk`. Unlike a fixed dual-pass script, `latexmk` automatically runs the exact number of passes required to resolve cross-references, tables of contents, and bibliographies, while isolating all temporary files in a dedicated `build/` directory to keep your Git repository clean.
 
