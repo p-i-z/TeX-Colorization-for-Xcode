@@ -33,44 +33,45 @@ Ensure that **MacTeX** or **BasicTeX** is installed on your Mac, and that `latex
 # =========================================================================
 
 # Add MacTeX binaries to PATH
-export PATH="/Library/TeX/texbin:\$PATH"
+export PATH="/Library/TeX/texbin:$PATH"
 
 # IMPORTANT: Replace "YOUR_FILE_NAME" below with the actual name of your root .tex file (without extension)
 # For example, if your file is "my_article.tex", change it to: FILE_NAME="my_article"
 FILE_NAME="YOUR_FILE_NAME"
 
-TEX_FILE="SRCROOT/{FILE_NAME}.tex"
-BUILD_DIR="\${SRCROOT}/build"
+TEX_FILE="${SRCROOT}/${FILE_NAME}.tex"
+BUILD_DIR="${SRCROOT}/build"
 
 # Optional: Uncomment the following line if you use an external PDF viewer with SyncTeX (e.g., Skim)
 # SYNCTEX="-synctex=1"
 
 # Create an isolated directory for auxiliary files (.aux, .log, .fls, etc.)
-mkdir -p "\${BUILD_DIR}"
+mkdir -p "${BUILD_DIR}"
 
-echo "Building \${FILE_NAME}.tex with latexmk..."
+echo "Building ${FILE_NAME}.tex with latexmk..."
 
 # Run latexmk:
 # -pdf                   : Generate a PDF using pdflatex
+# ${SYNCTEX}             : Optional SyncTeX flag (empty unless uncommented above)
 # -interaction=nonstopmode : Prevent compilation from hanging on syntax errors
 # -file-line-error       : Format errors so Xcode highlights the exact line in the editor
 # -auxdir                : Isolate all temporary files inside build/
 # -outdir                : Output the final PDF directly into your project root
 latexmk -pdf \
-        \${SYNCTEX} \
+        ${SYNCTEX} \
         -interaction=nonstopmode \
         -file-line-error \
-        -auxdir="\${BUILD_DIR}" \
-        -outdir="\${SRCROOT}" \
-        "\${TEX_FILE}"
+        -auxdir="${BUILD_DIR}" \
+        -outdir="${SRCROOT}" \
+        "${TEX_FILE}"
 
 # Check exit status and report errors natively in Xcode's Issue Navigator
-if [ \$? -ne 0 ]; then
-    echo "error: LaTeX compilation failed. Check \({BUILD_DIR}/\){FILE_NAME}.log for details."
+if [ $? -ne 0 ]; then
+    echo "error: LaTeX compilation failed. Check ${BUILD_DIR}/${FILE_NAME}.log for details."
     exit 1
 fi
 
-echo "Build successful! PDF updated at SRCROOT/{FILE_NAME}.pdf"
+echo "Build successful! PDF updated at ${SRCROOT}/${FILE_NAME}.pdf"
 ```
 
 ### 3. Customize the Script for Your Project
@@ -114,7 +115,7 @@ xcuserdata/
 ## Why Use This `latexmk` Setup?
 
 * **Automatic Multi-Pass Resolution:** Instead of guessing whether a document needs one, two, or three passes (such as when adding BibTeX/Biber citations or updating a Table of Contents), `latexmk` inspects the `.log` file after each run and performs only the necessary passes.
-* **Clean Git Workflow (`build/` Isolation):** Rather than deleting `.aux` files after every build—which slows down subsequent compilations—all temporary files are stored in `${SRCROOT}/build` and ignored by Git while preserving incremental build speed.
+* **Clean Git Workflow (`build/` Isolation):** Rather than deleting `.aux` files after every build—which slows down subsequent compilations—all temporary files are stored in `\${SRCROOT}/build` and ignored by Git while preserving incremental build speed.
 * **Native Xcode Error Reporting:** Using `-file-line-error` and `-interaction=nonstopmode` ensures Xcode never freezes on a syntax error and displays red error banners directly on the offending line in your `.tex` editor.
 * **Integrated PDF Preview:** Keep your generated `.pdf` open side-by-side in Xcode's **Assistant Editor** (`Ctrl + Cmd + T`). Every time you build, Xcode automatically refreshes the PDF view in place.
 
