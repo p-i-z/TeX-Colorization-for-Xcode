@@ -67,10 +67,10 @@
   // Display math \[ ... \] — FULL WORKING VERSION
   {
     Identifier = "xcode.lang.tex.math.display.brackets";
-    Syntax = { 
-      Start = "\\["; 
-      End = "\\]"; 
-      Foldable = YES; 
+    Syntax = {
+      Start = "\\[";
+      End = "\\]";
+      Foldable = YES;
       Type = "xcode.syntax.keyword";
       IncludeRules = ("xcode.lang.tex.braces", "xcode.lang.tex.command", "xcode.lang.tex.comment.singleline");
     };
@@ -120,11 +120,11 @@
   
   {
     Identifier = "xcode.lang.tex.beginkeyword";
-    Syntax = { StartChars = "\\"; Match = ( "\\\\begin\\{\(.*?\)\\}", ); CaptureTypes = ( "xcode.syntax.attribute" ); Type = "xcode.syntax.string"; };
+    Syntax = { StartChars = "\\"; Match = ( "\\\\begin\\{([^}]*)\\}" ); CaptureTypes = ( "xcode.syntax.attribute" ); Type = "xcode.syntax.string"; };
   },
   {
     Identifier = "xcode.lang.tex.endkeyword";
-    Syntax = { StartChars = "\\"; Match = ( "\\\\end\\{\(.*?\)\\}", ); CaptureTypes = ( "xcode.syntax.attribute" ); Type = "xcode.syntax.string"; };
+    Syntax = { StartChars = "\\"; Match = ( "\\\\end\\{([^}]*)\\}" ); CaptureTypes = ( "xcode.syntax.attribute" ); Type = "xcode.syntax.string"; };
   },
   
   {
